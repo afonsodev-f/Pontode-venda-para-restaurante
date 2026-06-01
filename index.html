@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPOS - Sistema Inteligente para Restaurantes</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: '#FACC15',
+                        accent: '#FACC15',
+                        surface: '#0A0A0A',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="src/css/style.css">
+</head>
+
+<body class="bg-primary text-white font-sans antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 border-b border-transparent">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2 group cursor-pointer">
+                <img class="w-44" src="MENUGO.png" alt="">
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#inicio"
+                    class="text-sm font-medium hover:text-accent transition-colors text-slate-300">Início</a>
+                <a href="#recursos"
+                    class="text-sm font-medium hover:text-accent transition-colors text-slate-300">Recursos</a>
+                <a href="#funcionalidades"
+                    class="text-sm font-medium hover:text-accent transition-colors text-slate-300">Funcionalidades</a>
+                <a href="#precos"
+                    class="text-sm font-medium hover:text-accent transition-colors text-slate-300">Preços</a>
+                <a href="#contacto"
+                    class="text-sm font-medium hover:text-accent transition-colors text-slate-300">Contacto</a>
+            </div>
+
+            <div class="hidden md:flex flex flex-col sm:flex-row justify-start items-center gap-4 animate-fade-in-up"
+                style="animation-delay: 0.3s">
+                <button class="text-sm font-semibold hover:text-accent transition-colors text-white">
+                    Entrar
+                    
+                </button>
+                <button
+                    class="w-full sm:w-auto bg-accent text-black px-6 py-2.5 rounded-full font-bold text-sm hover:bg-yellow-400 transition-all shadow-xl shadow-accent/20 flex items-center justify-center gap-2">
+                    Solicitar Demonstração
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+
+            </div>
+
+
+            <!-- Mobile Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-white">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute top-full left-0 w-full bg-black border-b border-white/10 shadow-xl p-6 flex flex-col space-y-4 animate-fade-in-up">
+            <a href="#inicio" class="text-lg font-medium text-white">Início</a>
+            <a href="#recursos" class="text-lg font-medium text-white">Recursos</a>
+            <a href="#funcionalidades" class="text-lg font-medium text-white">Funcionalidades</a>
+            <a href="#precos" class="text-lg font-medium text-white">Preços</a>
+            <div class="pt-4 flex flex-col gap-4">
+                <button
+                    class="w-full text-center font-semibold py-3 border border-white/10 rounded-xl text-white">Entrar</button>
+                <button class="w-full text-center bg-accent text-black font-bold py-3 rounded-xl shadow-lg">Solicitar
+                    Demonstração</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="inicio" class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
+            <!-- Background Ornaments -->
+            <div
+                class="absolute top-0 right-0 -z-10 w-1/2 h-full bg-gradient-to-l from-cyan-50 to-transparent opacity-50 blur-3xl">
+            </div>
+            <div class="absolute -top-24 -left-24 -z-10 w-96 h-96 bg-blue-50 rounded-full blur-3xl"></div>
+
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                    <!-- Text Content (Left) -->
+                    <div class="lg:w-1/2 text-left z-10">
+                        <span
+                            class="inline-block px-4 py-1.5 mb-6 text-sm font-semibold text-accent bg-accent/10 rounded-full animate-fade-in-up">
+                            Solução POS Tudo-em-Um
+                        </span>
+                        <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-8 tracking-tight animate-fade-in-up text-white"
+                            style="animation-delay: 0.1s">
+                            Transforme o seu Restaurante com um <span class="text-accent">Sistema Inteligente</span>
+                        </h1>
+                        <p class="text-xl text-slate-400 mb-10 max-w-xl leading-relaxed animate-fade-in-up"
+                            style="animation-delay: 0.2s">
+                            Gerencie pedidos, mesas, pagamentos e delivery em um único sistema integrado ao aplicativo
+                            mobile do restaurante.
+                        </p>
+                        <div class="flex flex-col sm:flex-row justify-start items-center gap-4 animate-fade-in-up"
+                            style="animation-delay: 0.3s">
+                            <button
+                                class="w-full sm:w-auto bg-accent text-black px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-400 transition-all shadow-xl shadow-accent/20 flex items-center justify-center gap-2">
+                                Começar Agora
+                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            </button>
+                            <button
+                                class="w-full sm:w-auto bg-transparent text-white border-2 border-white/20 px-8 py-4 rounded-full font-bold text-lg hover:border-accent hover:text-accent transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="play-circle" class="w-5 h-5"></i>
+                                Ver Demonstração
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Image/Mockup Content (Right) -->
+                    <div class="lg:w-1/2 relative animate-fade-in-up" style="animation-delay: 0.4s">
+                        <!-- Premium Restaurant Image with Professional Opacity/Gradient -->
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-white/5">
+                            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=1200"
+                                alt="Gastronomia Premium" class="w-full h-[550px] object-cover">
+                            <!-- Professional Overlay Gradient -->
+                            <div class="absolute inset-0 bg-gradient-to-tr from-black/90 via-black/30 to-transparent">
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/70">
+                            </div>
+
+                            <!-- Integrated Dashboard Mockup -->
+                            <div
+                                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-sm px-6">
+                                <div
+                                    class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-1 shadow-2xl transform -rotate-2">
+                                    <div class="bg-black/40 rounded-xl overflow-hidden border border-white/5">
+                                        <div
+                                            class="h-8 border-b border-white/10 bg-white/5 flex items-center px-3 justify-between">
+                                            <div class="flex gap-1">
+                                                <div class="w-2 h-2 rounded-full bg-red-400"></div>
+                                                <div class="w-2 h-2 rounded-full bg-amber-400"></div>
+                                                <div class="w-2 h-2 rounded-full bg-green-400"></div>
+                                            </div>
+                                            <div class="text-[8px] text-slate-400 font-mono">analytics.smartpos.cloud
+                                            </div>
+                                            <div class="w-6"></div>
+                                        </div>
+                                        <div class="p-4">
+                                            <div class="h-32 flex items-center justify-center">
+                                                <canvas id="heroChart"></canvas>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating App Mockup (Realistic Mobile UI) -->
+                        <div
+                            class="absolute -bottom-10 -left-10 md:-left-20 z-20 w-44 md:w-60 bg-zinc-900 rounded-[2.5rem] shadow-2xl border-[6px] border-black overflow-hidden animate-float">
+                            <div class="aspect-[9/19.5] bg-black relative flex flex-col">
+                                <!-- Status Bar -->
+                                <div class="h-6 bg-black flex items-center justify-between px-6 pt-2">
+                                    <span class="text-[8px] text-white font-bold">9:41</span>
+                                    <div class="flex gap-1">
+                                        <div class="w-2 h-2 bg-white rounded-full opacity-50"></div>
+                                        <div class="w-3 h-2 bg-white rounded-sm"></div>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 flex-1 flex flex-col">
+                                    <!-- App Header -->
+                                    <div class="flex items-center justify-between mb-6">
+                                        <div>
+                                            <p class="text-[8px] text-slate-500">Localização</p>
+                                            <p class="text-[10px] text-white font-bold">Lisboa, Portugal</p>
+                                        </div>
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center text-accent">
+                                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                        </div>
+                                    </div>
+
+                                    <!-- Search -->
+                                    <div
+                                        class="bg-white/5 border border-white/10 rounded-xl px-3 py-2 mb-6 flex items-center gap-2">
+                                        <i data-lucide="search" class="w-3 h-3 text-slate-500"></i>
+                                        <span class="text-[9px] text-slate-500">O que vamos comer hoje?</span>
+                                    </div>
+
+                                    <!-- Categories -->
+                                    <div class="flex gap-2 mb-6 overflow-hidden">
+                                        <div class="px-3 py-1.5 bg-accent rounded-lg text-black text-[9px] font-bold">
+                                            Tudo</div>
+                                        <div
+                                            class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-white text-[9px]">
+                                            Sushi</div>
+                                        <div
+                                            class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-white text-[9px]">
+                                            Pizza</div>
+                                    </div>
+
+                                    <!-- Food Item Card -->
+                                    <div class="bg-white/5 border border-white/10 rounded-2xl p-2 mb-4">
+                                        <div class="h-20 rounded-xl overflow-hidden mb-2">
+                                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80&w=400"
+                                                class="w-full h-full object-cover">
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <div>
+                                                <p class="text-[10px] text-white font-bold">Pizza Margherita</p>
+                                                <p class="text-accent text-[10px] font-bold">R$ 45.00</p>
+                                            </div>
+                                            <button class="bg-accent text-black p-1.5 rounded-lg">
+                                                <i data-lucide="plus" class="w-3 h-3"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Bottom Nav -->
+                                    <div class="mt-auto pt-2 border-t border-white/5 flex justify-between items-center">
+                                        <i data-lucide="home" class="w-4 h-4 text-accent"></i>
+                                        <i data-lucide="heart" class="w-4 h-4 text-slate-500"></i>
+                                        <i data-lucide="user" class="w-4 h-4 text-slate-500"></i>
+                                    </div>
+                                </div>
+                                <!-- Home Indicator -->
+                                <div class="h-6 bg-black flex items-center justify-center pb-1">
+                                    <div class="w-16 h-1 bg-zinc-800 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Stat Card -->
+                        <div class="absolute -top-6 -right-6 z-20 animate-float" style="animation-delay: 1s">
+                            <div
+                                class="bg-zinc-900/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-white/10 flex items-center gap-4">
+                                <div class="bg-accent/10 p-2 rounded-xl text-accent">
+                                    <i data-lucide="trending-up" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-slate-400 font-medium uppercase tracking-wider">Vendas
+                                        Hoje</p>
+                                    <p class="text-lg font-bold text-white">+R$ 4.250</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="funcionalidades" class="py-24 bg-surface">
+            <div class="container mx-auto px-6 text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">Tudo o que você precisa</h2>
+                <p class="text-lg text-slate-400 max-w-2xl mx-auto">
+                    Uma plataforma completa desenvolvida para escalar o seu negócio e facilitar a operação do dia a dia.
+                </p>
+            </div>
+
+            <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="features-grid">
+                <!-- Card 1 -->
+                <div
+                    class="reveal p-8 rounded-2xl border border-white/5 bg-white/5 hover:bg-white/10 hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 group">
+                    <div
+                        class="w-14 h-14 bg-accent/10 rounded-xl shadow-sm flex items-center justify-center mb-6 text-accent group-hover:bg-accent group-hover:text-black transition-colors">
+                        <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Gestão de Pedidos</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Controle total desde a entrada até a entrega, integrado com cozinha e delivery.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="reveal p-8 rounded-2xl border border-white/5 bg-white/5 hover:bg-white/10 hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 group"
+                    style="transition-delay: 0.1s">
+                    <div
+                        class="w-14 h-14 bg-accent/10 rounded-xl shadow-sm flex items-center justify-center mb-6 text-accent group-hover:bg-accent group-hover:text-black transition-colors">
+                        <i data-lucide="layout-grid" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Gestão de Mesas</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Visualize seu salão em tempo real e gerencie ocupação de forma intuitiva.
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="reveal p-8 rounded-2xl border border-white/5 bg-white/5 hover:bg-white/10 hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 group"
+                    style="transition-delay: 0.2s">
+                    <div
+                        class="w-14 h-14 bg-accent/10 rounded-xl shadow-sm flex items-center justify-center mb-6 text-accent group-hover:bg-accent group-hover:text-black transition-colors">
+                        <i data-lucide="package" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Controle de Estoque</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Baixa automática de insumos e alertas de reposição para nunca faltar nada.
+                    </p>
+                </div>
+                <!-- Card 4 -->
+                <div class="reveal p-8 rounded-2xl border border-white/5 bg-white/5 hover:bg-white/10 hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 group"
+                    style="transition-delay: 0.3s">
+                    <div
+                        class="w-14 h-14 bg-accent/10 rounded-xl shadow-sm flex items-center justify-center mb-6 text-accent group-hover:bg-accent group-hover:text-black transition-colors">
+                        <i data-lucide="truck" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Delivery Integrado</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Receba pedidos dos principais apps e do seu app próprio em um só lugar.
+                    </p>
+                </div>
+                <!-- Card 5 -->
+                <div
+                    class="reveal p-8 rounded-2xl border border-white/5 bg-white/5 hover:bg-white/10 hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 group">
+                    <div
+                        class="w-14 h-14 bg-accent/10 rounded-xl shadow-sm flex items-center justify-center mb-6 text-accent group-hover:bg-accent group-hover:text-black transition-colors">
+                        <i data-lucide="pie-chart" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Relatórios Inteligentes</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Analise suas vendas e lucratividade com gráficos detalhados e intuitivos.
+                    </p>
+                </div>
+                <!-- Card 6 -->
+                <div class="reveal p-8 rounded-2xl border border-white/5 bg-white/5 hover:bg-white/10 hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 group"
+                    style="transition-delay: 0.1s">
+                    <div
+                        class="w-14 h-14 bg-accent/10 rounded-xl shadow-sm flex items-center justify-center mb-6 text-accent group-hover:bg-accent group-hover:text-black transition-colors">
+                        <i data-lucide="dollar-sign" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Gestão Financeira</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Fluxo de caixa, contas a pagar e receber integrados ao seu ponto de venda.
+                    </p>
+                </div>
+                <!-- Card 7 -->
+                <div class="reveal p-8 rounded-2xl border border-white/5 bg-white/5 hover:bg-white/10 hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 group"
+                    style="transition-delay: 0.2s">
+                    <div
+                        class="w-14 h-14 bg-accent/10 rounded-xl shadow-sm flex items-center justify-center mb-6 text-accent group-hover:bg-accent group-hover:text-black transition-colors">
+                        <i data-lucide="bell" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Notificações em Real-Time</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Alertas instantâneos para novos pedidos, cancelamentos e estoque baixo.
+                    </p>
+                </div>
+                <!-- Card 8 -->
+                <div class="reveal p-8 rounded-2xl border border-white/5 bg-white/5 hover:bg-white/10 hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 group"
+                    style="transition-delay: 0.3s">
+                    <div
+                        class="w-14 h-14 bg-accent/10 rounded-xl shadow-sm flex items-center justify-center mb-6 text-accent group-hover:bg-accent group-hover:text-black transition-colors">
+                        <i data-lucide="smartphone" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Integração Mobile</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Sincronização perfeita entre o POS físico e o aplicativo do cliente.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Preview Section -->
+        <section class="py-24 bg-primary relative overflow-hidden">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="lg:w-1/2">
+                        <span class="text-accent font-bold tracking-wider text-sm uppercase mb-4 block">Inteligência de
+                            Dados</span>
+                        <h2 class="text-4xl md:text-5xl font-bold mb-8 leading-tight text-white">Decisões baseadas em
+                            <span class="text-accent">dados reais</span></h2>
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div class="bg-white/5 p-3 rounded-lg shadow-sm self-start border border-white/10">
+                                    <i data-lucide="bar-chart-3" class="text-accent w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2 text-white">Relatórios Inteligentes</h4>
+                                    <p class="text-slate-400">Visualize tendências de vendas, pratos mais pedidos e
+                                        horários de pico automaticamente.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="bg-white/5 p-3 rounded-lg shadow-sm self-start border border-white/10">
+                                    <i data-lucide="smartphone" class="text-accent w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2 text-white">Controle Mobile</h4>
+                                    <p class="text-slate-400">Acompanhe seu restaurante de qualquer lugar através do seu
+                                        smartphone.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 w-full">
+                        <div class="bg-white/5 p-8 rounded-3xl shadow-2xl border border-white/10 backdrop-blur-sm">
+                            <div class="flex justify-between items-center mb-10">
+                                <h3 class="text-xl font-bold text-white">Resumo Financeiro</h3>
+                                <select
+                                    class="bg-white/10 border-none rounded-lg px-3 py-1.5 text-sm outline-none text-white cursor-pointer">
+                                    <option class="bg-black">Últimos 7 dias</option>
+                                    <option class="bg-black">Este mês</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 mb-10">
+                                <div class="p-4 bg-accent/10 rounded-2xl border border-accent/20">
+                                    <p class="text-xs text-accent font-medium mb-1 uppercase">Vendas</p>
+                                    <p class="text-xl font-bold text-white">R$ 12.4k</p>
+                                </div>
+                                <div class="p-4 bg-white/5 rounded-2xl border border-white/10">
+                                    <p class="text-xs text-slate-400 font-medium mb-1 uppercase">Pedidos</p>
+                                    <p class="text-xl font-bold text-white">142</p>
+                                </div>
+                                <div class="p-4 bg-white/5 rounded-2xl border border-white/10">
+                                    <p class="text-xs text-slate-400 font-medium mb-1 uppercase">Ticket Médio</p>
+                                    <p class="text-xl font-bold text-white">R$ 87</p>
+                                </div>
+                            </div>
+                            <div class="h-64">
+                                <canvas id="mainDashboardChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it Works -->
+        <section id="recursos" class="py-24 bg-surface relative">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-20">
+                    <span class="text-accent font-bold tracking-wider text-sm uppercase mb-4 block">Processo
+                        Simples</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4 text-white">Como Funciona o <span
+                            class="text-accent">SmartPOS?</span></h2>
+                    <p class="text-slate-400 max-w-xl mx-auto">Fluxo inteligente e automatizado para transformar a
+                        operação do seu restaurante em 3 passos simples.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative" id="process-steps">
+                    <!-- Step 1 -->
+                    <div
+                        class="process-card reveal bg-white/5 border border-white/10 p-10 rounded-[2.5rem] relative group hover:bg-white/10 transition-all duration-500 overflow-hidden">
+                        <div
+                            class="absolute -top-10 -right-10 w-32 h-32 bg-accent/5 rounded-full blur-3xl group-hover:bg-accent/10 transition-colors">
+                        </div>
+                        <div class="relative z-10">
+                            <div
+                                class="w-16 h-16 bg-accent rounded-2xl flex items-center justify-center text-black text-2xl font-black mb-8 shadow-xl shadow-accent/20 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+                                01
+                            </div>
+                            <h4 class="text-2xl font-bold mb-4 text-white">Pedido Inteligente</h4>
+                            <p class="text-slate-400 leading-relaxed">
+                                O cliente acessa seu cardápio digital via QR Code ou App próprio e faz o pedido sem
+                                filas ou espera.
+                            </p>
+                        </div>
+                        <!-- Step Connection (Desktop) -->
+                        <div class="hidden lg:block absolute top-1/2 -right-4 translate-x-1/2 z-20">
+                            <i data-lucide="chevron-right" class="text-accent/30 w-8 h-8"></i>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="process-card reveal bg-white/5 border border-white/10 p-10 rounded-[2.5rem] relative group hover:bg-white/10 transition-all duration-500 overflow-hidden"
+                        style="transition-delay: 0.1s">
+                        <div
+                            class="absolute -top-10 -right-10 w-32 h-32 bg-white/5 rounded-full blur-3xl group-hover:bg-accent/5 transition-colors">
+                        </div>
+                        <div class="relative z-10">
+                            <div
+                                class="w-16 h-16 bg-white/10 text-accent rounded-2xl flex items-center justify-center text-2xl font-black mb-8 border border-white/10 shadow-xl group-hover:scale-110 group-hover:rotate-6 transition-transform">
+                                02
+                            </div>
+                            <h4 class="text-2xl font-bold mb-4 text-white">Sincronização em Tempo Real</h4>
+                            <p class="text-slate-400 leading-relaxed">
+                                O POS recebe o pedido instantaneamente e o envia para as impressoras da cozinha e telas
+                                de produção.
+                            </p>
+                        </div>
+                        <!-- Step Connection (Desktop) -->
+                        <div class="hidden lg:block absolute top-1/2 -right-4 translate-x-1/2 z-20">
+                            <i data-lucide="chevron-right" class="text-accent/30 w-8 h-8"></i>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="process-card reveal bg-white/5 border border-white/10 p-10 rounded-[2.5rem] relative group hover:bg-white/10 transition-all duration-500 overflow-hidden"
+                        style="transition-delay: 0.2s">
+                        <div
+                            class="absolute -top-10 -right-10 w-32 h-32 bg-accent/5 rounded-full blur-3xl group-hover:bg-accent/10 transition-colors">
+                        </div>
+                        <div class="relative z-10">
+                            <div
+                                class="w-16 h-16 bg-accent rounded-2xl flex items-center justify-center text-black text-2xl font-black mb-8 shadow-xl shadow-accent/20 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+                                03
+                            </div>
+                            <h4 class="text-2xl font-bold mb-4 text-white">Gestão e Entrega</h4>
+                            <p class="text-slate-400 leading-relaxed">
+                                O pedido é entregue e o pagamento processado. Todos os dados de venda e estoque são
+                                atualizados automaticamente.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits -->
+        <section id="beneficios" class="py-24 bg-primary relative overflow-hidden">
+            <!-- Background Ornaments -->
+            <div class="absolute top-1/2 left-0 -translate-y-1/2 w-64 h-64 bg-accent/5 rounded-full blur-[120px] -z-10">
+            </div>
+
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+                    <!-- Left Side: Visual/Image -->
+                    <div class="lg:w-1/2 reveal-left relative">
+                        <div class="relative z-10">
+                            <div
+                                class="absolute -top-6 -left-6 w-24 h-24 bg-accent/20 rounded-full blur-2xl animate-pulse">
+                            </div>
+                            <div class="relative rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl">
+                                <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&q=80&w=1000"
+                                    alt="Gestão de Restaurante"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent">
+                                </div>
+                            </div>
+
+                            <!-- Floating Card 1 -->
+                            <div
+                                class="absolute -bottom-8 -right-8 bg-zinc-100/90 backdrop-blur-xl p-6 rounded-3xl shadow-2xl border border-white/10 animate-float">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-14 h-14 bg-accent rounded-2xl flex items-center justify-center text-black shadow-lg shadow-accent/20">
+                                        <i data-lucide="zap" class="w-7 h-7"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400 font-bold uppercase tracking-widest">
+                                            Performance</p>
+                                        <p class="text-xl font-black text-white">+40% Rapidez</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Floating Card 2 -->
+                            <div class="absolute top-12 -left-12 bg-white/5 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-white/10 animate-float"
+                                style="animation-delay: 1s">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-10 h-10 bg-green-500/20 text-green-500 rounded-xl flex items-center justify-center">
+                                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                                    </div>
+                                    <p class="text-sm font-bold text-white">100% Seguro</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Content -->
+                    <div class="lg:w-1/2 reveal-right">
+                        <span class="text-accent font-bold tracking-widest text-sm uppercase mb-4 block">Vantagens
+                            Exclusivas</span>
+                        <h2 class="text-4xl md:text-5xl font-black text-white leading-tight mb-8">
+                            Por que o <span class="text-accent">SmartPOS</span> é a escolha certa?
+                        </h2>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Benefit 1 -->
+                            <div
+                                class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-accent/30 transition-colors group">
+                                <div
+                                    class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4 group-hover:bg-accent group-hover:text-black transition-all">
+                                    <i data-lucide="clock" class="w-6 h-6"></i>
+                                </div>
+                                <h4 class="text-lg font-bold text-white mb-2">Agilidade Real</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Atendimento ultra-rápido que reduz
+                                    filas e aumenta o giro de mesas.</p>
+                            </div>
+
+                            <!-- Benefit 2 -->
+                            <div
+                                class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-accent/30 transition-colors group">
+                                <div
+                                    class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4 group-hover:bg-accent group-hover:text-black transition-all">
+                                    <i data-lucide="trending-up" class="w-6 h-6"></i>
+                                </div>
+                                <h4 class="text-lg font-bold text-white mb-2">Lucro Crescente</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Ferramentas integradas para aumentar o
+                                    ticket médio e vendas.</p>
+                            </div>
+
+                            <!-- Benefit 3 -->
+                            <div
+                                class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-accent/30 transition-colors group">
+                                <div
+                                    class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4 group-hover:bg-accent group-hover:text-black transition-all">
+                                    <i data-lucide="target" class="w-6 h-6"></i>
+                                </div>
+                                <h4 class="text-lg font-bold text-white mb-2">Erro Zero</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Automação total que elimina falhas
+                                    humanas e desperdícios.</p>
+                            </div>
+
+                            <!-- Benefit 4 -->
+                            <div
+                                class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-accent/30 transition-colors group">
+                                <div
+                                    class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4 group-hover:bg-accent group-hover:text-black transition-all">
+                                    <i data-lucide="bar-chart-2" class="w-6 h-6"></i>
+                                </div>
+                                <h4 class="text-lg font-bold text-white mb-2">Visão 360º</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Relatórios automáticos para controle
+                                    total do seu negócio.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-12">
+                            <button
+                                class="bg-white text-black px-10 py-4 rounded-full font-black text-lg hover:bg-accent transition-all shadow-xl shadow-white/5 flex items-center gap-3 group">
+                                Quero esses benefícios
+                                <i data-lucide="arrow-right"
+                                    class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Showcase -->
+        <section id="experiencia" class="py-24 bg-primary relative overflow-hidden">
+            <div
+                class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent">
+            </div>
+
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                    <div class="max-w-2xl">
+                        <span class="text-accent font-bold tracking-wider text-sm uppercase mb-4 block">Experiência
+                            Visual</span>
+                        <h2 class="text-4xl md:text-5xl font-bold text-white leading-tight">
+                            Encante seus clientes com um <span class="text-accent">Cardápio Digital</span> irresistível
+                        </h2>
+                    </div>
+                    <div class="flex gap-4">
+                        <button id="menu-prev"
+                            class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:bg-accent hover:text-black hover:border-accent transition-all">
+                            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                        </button>
+                        <button id="menu-next"
+                            class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:bg-accent hover:text-black hover:border-accent transition-all">
+                            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative overflow-hidden">
+                    <div id="menu-track" class="flex transition-transform duration-700 ease-in-out">
+                        <!-- Group 1 -->
+                        <div class="min-w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-1">
+                            <!-- Food Card 1 -->
+                            <div class="group relative rounded-3xl overflow-hidden bg-white/5 border border-white/10">
+                                <div class="aspect-[4/5] overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=800"
+                                        alt="Salada Premium"
+                                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                </div>
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80">
+                                </div>
+                                <div class="absolute bottom-0 left-0 w-full p-8">
+                                    <div class="flex justify-between items-end">
+                                        <div>
+                                            <span
+                                                class="bg-accent/20 text-accent text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-3 inline-block">Saudável</span>
+                                            <h4 class="text-2xl font-bold text-white mb-1">Salada de Quinoa</h4>
+                                            <p class="text-slate-400 text-sm">Mix de folhas, legumes frescos e molho
+                                                cítrico.</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-accent font-bold text-xl">R$ 42</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Food Card 2 -->
+                            <div class="group relative rounded-3xl overflow-hidden bg-white/5 border border-white/10">
+                                <div class="aspect-[4/5] overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7bb7445?auto=format&fit=crop&q=80&w=800"
+                                        alt="Panquecas Artesanais"
+                                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                </div>
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80">
+                                </div>
+                                <div class="absolute bottom-0 left-0 w-full p-8">
+                                    <div class="flex justify-between items-end">
+                                        <div>
+                                            <span
+                                                class="bg-accent/20 text-accent text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-3 inline-block">Sobremesa</span>
+                                            <h4 class="text-2xl font-bold text-white mb-1">Panquecas Berry</h4>
+                                            <p class="text-slate-400 text-sm">Frutas vermelhas frescas e mel orgânico.
+                                            </p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-accent font-bold text-xl">R$ 35</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Food Card 3 -->
+                            <div class="group relative rounded-3xl overflow-hidden bg-white/5 border border-white/10">
+                                <div class="aspect-[4/5] overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&q=80&w=800"
+                                        alt="Grelhados Gourmet"
+                                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                </div>
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80">
+                                </div>
+                                <div class="absolute bottom-0 left-0 w-full p-8">
+                                    <div class="flex justify-between items-end">
+                                        <div>
+                                            <span
+                                                class="bg-accent/20 text-accent text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-3 inline-block">Grelhados</span>
+                                            <h4 class="text-2xl font-bold text-white mb-1">Mix de Carnes</h4>
+                                            <p class="text-slate-400 text-sm">Cortes selecionados com tempero especial
+                                                do chef.</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-accent font-bold text-xl">R$ 89</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Group 2 -->
+                        <div class="min-w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-1">
+                            <!-- Food Card 4 -->
+                            <div class="group relative rounded-3xl overflow-hidden bg-white/5 border border-white/10">
+                                <div class="aspect-[4/5] overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=800"
+                                        alt="Pizza Artesanal"
+                                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                </div>
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80">
+                                </div>
+                                <div class="absolute bottom-0 left-0 w-full p-8">
+                                    <div class="flex justify-between items-end">
+                                        <div>
+                                            <span
+                                                class="bg-accent/20 text-accent text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-3 inline-block">Italiana</span>
+                                            <h4 class="text-2xl font-bold text-white mb-1">Pizza Quattro</h4>
+                                            <p class="text-slate-400 text-sm">Massa artesanal, quatro queijos e
+                                                manjericão.</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-accent font-bold text-xl">R$ 58</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Food Card 5 -->
+                            <div class="group relative rounded-3xl overflow-hidden bg-white/5 border border-white/10">
+                                <div class="aspect-[4/5] overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&q=80&w=800"
+                                        alt="Burger Gourmet"
+                                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                </div>
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80">
+                                </div>
+                                <div class="absolute bottom-0 left-0 w-full p-8">
+                                    <div class="flex justify-between items-end">
+                                        <div>
+                                            <span
+                                                class="bg-accent/20 text-accent text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-3 inline-block">Fast
+                                                Food</span>
+                                            <h4 class="text-2xl font-bold text-white mb-1">Smash Burger</h4>
+                                            <p class="text-slate-400 text-sm">Blend especial, queijo cheddar e molho
+                                                secreto.</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-accent font-bold text-xl">R$ 38</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Food Card 6 -->
+                            <div class="group relative rounded-3xl overflow-hidden bg-white/5 border border-white/10">
+                                <div class="aspect-[4/5] overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1544413647-b510493ee2fe?auto=format&fit=crop&q=80&w=800"
+                                        alt="Sushi Premium"
+                                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                </div>
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80">
+                                </div>
+                                <div class="absolute bottom-0 left-0 w-full p-8">
+                                    <div class="flex justify-between items-end">
+                                        <div>
+                                            <span
+                                                class="bg-accent/20 text-accent text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-3 inline-block">Oriental</span>
+                                            <h4 class="text-2xl font-bold text-white mb-1">Combo Omakase</h4>
+                                            <p class="text-slate-400 text-sm">Seleção diária do chef com peixes frescos.
+                                            </p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-accent font-bold text-xl">R$ 120</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Premium CTA Section -->
+        <section class="relative py-24 overflow-hidden">
+            <!-- Background Image with Blur -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&q=80&w=1600"
+                    alt="Restaurante" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <div
+                    class="max-w-5xl mx-auto bg-white/5 border border-white/10 rounded-[2rem] md:rounded-[3rem] p-8 md:p-16 backdrop-blur-xl reveal">
+                    <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+                        <div class="lg:w-2/3 text-center lg:text-left">
+                            <span
+                                class="inline-block px-4 py-1.5 mb-6 text-sm font-bold text-accent bg-accent/10 rounded-full border border-accent/20">
+                                Oferta por tempo limitado
+                            </span>
+                            <h2 class="text-3xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
+                                Pronto para elevar o seu <span class="text-accent">Restaurante?</span>
+                            </h2>
+                            <p class="text-lg md:text-xl text-slate-300 leading-relaxed mb-10 max-w-2xl">
+                                Junte-se a milhares de parceiros que já modernizaram a gestão e aumentaram suas vendas
+                                com o SmartPOS.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                                <button
+                                    class="group bg-accent text-black px-8 py-4 rounded-full font-black text-lg hover:bg-yellow-400 transition-all shadow-xl shadow-accent/20 flex items-center justify-center gap-3">
+                                    Começar Agora
+                                    <i data-lucide="zap"
+                                        class="w-5 h-5 fill-current group-hover:scale-110 transition-transform"></i>
+                                </button>
+                                <button
+                                    class="bg-white/5 text-white border border-white/10 px-8 py-4 rounded-full font-bold text-lg hover:bg-white/10 transition-all backdrop-blur-sm flex items-center justify-center gap-3">
+                                    Agendar Demonstração
+                                    <i data-lucide="calendar" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="lg:w-1/3 flex justify-center items-center">
+                            <div class="relative group">
+                                <div class="absolute -inset-8 bg-accent/20 rounded-full blur-[60px] animate-pulse">
+                                </div>
+                                <div
+                                    class="w-48 h-48 md:w-56 md:h-56 bg-accent rounded-full flex items-center justify-center relative z-10 shadow-2xl shadow-accent/40 transform -rotate-12 group-hover:rotate-0 transition-transform duration-700">
+                                    <div class="flex flex-col items-center text-black">
+                                        <i data-lucide="trending-up" class="w-16 h-16 md:w-20 md:h-20 mb-2"></i>
+                                        <span class="text-xl md:text-2xl font-black tracking-tighter">SUCESSO</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section id="precos" class="py-24 bg-surface">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4 text-white">Planos Flexíveis</h2>
+                    <p class="text-slate-400">Escolha o plano ideal para o momento do seu negócio.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <!-- Plan 1 -->
+                    <div
+                        class="reveal bg-white/5 p-10 rounded-3xl border border-white/10 hover:shadow-xl transition-all group">
+                        <h4 class="text-lg font-bold mb-4 text-white">Básico</h4>
+                        <div class="mb-8">
+                            <span class="text-4xl font-extrabold text-white">R$ 149</span>
+                            <span class="text-slate-500">/mês</span>
+                        </div>
+                        <ul class="space-y-4 mb-10 text-slate-400">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="text-accent w-5 h-5"></i>
+                                Até 100 pedidos/mês
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="text-accent w-5 h-5"></i>
+                                Gestão de Mesas
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="text-accent w-5 h-5"></i>
+                                Relatórios Simples
+                            </li>
+                        </ul>
+                        <button
+                            class="w-full py-4 rounded-xl border-2 border-white/10 font-bold text-white hover:bg-accent hover:text-black hover:border-accent transition-all">Começar
+                            Agora</button>
+                    </div>
+                    <!-- Plan 2 (Featured) -->
+                    <div class="reveal bg-accent p-10 rounded-3xl text-black shadow-2xl shadow-accent/20 transform md:-translate-y-4 relative overflow-hidden"
+                        style="transition-delay: 0.1s">
+                        <div
+                            class="absolute top-5 right-5 bg-black text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">
+                            RECOMENDADO</div>
+                        <h4 class="text-lg font-bold mb-4 opacity-80 uppercase tracking-wider">Profissional</h4>
+                        <div class="mb-8">
+                            <span class="text-4xl font-extrabold">R$ 299</span>
+                            <span class="opacity-60 text-sm">/mês</span>
+                        </div>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-5 h-5"></i>
+                                Pedidos Ilimitados
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-5 h-5"></i>
+                                App Mobile Próprio
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-5 h-5"></i>
+                                Delivery Integrado
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-5 h-5"></i>
+                                Suporte 24/7
+                            </li>
+                        </ul>
+                        <button
+                            class="w-full py-4 rounded-xl bg-black text-white font-bold hover:bg-zinc-900 transition-all shadow-lg">Assinar
+                            Plano</button>
+                    </div>
+                    <!-- Plan 3 -->
+                    <div class="reveal bg-white/5 p-10 rounded-3xl border border-white/10 hover:shadow-xl transition-all group"
+                        style="transition-delay: 0.2s">
+                        <h4 class="text-lg font-bold mb-4 text-white">Enterprise</h4>
+                        <div class="mb-8">
+                            <span class="text-4xl font-extrabold text-slate-500 text-2xl">Sob Consulta</span>
+                        </div>
+                        <ul class="space-y-4 mb-10 text-slate-400">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="text-accent w-5 h-5"></i>
+                                Múltiplas Unidades
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="text-accent w-5 h-5"></i>
+                                API Personalizada
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="text-accent w-5 h-5"></i>
+                                Gerente de Conta
+                            </li>
+                        </ul>
+                        <button
+                            class="w-full py-4 rounded-xl border-2 border-white/10 font-bold text-white hover:bg-accent hover:text-black hover:border-accent transition-all">Falar
+                            com Vendas</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-24 bg-primary">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-bold mb-4 text-white">O que dizem nossos Clientes</h2>
+                    </div>
+                    <div id="testimonial-slider" class="relative overflow-hidden p-4">
+                        <div class="flex transition-transform duration-500 ease-in-out" id="testimonial-track">
+                            <!-- Testimonial 1 -->
+                            <div class="min-w-full px-4">
+                                <div class="bg-white/5 p-12 rounded-3xl text-center border border-white/10">
+                                    <div class="flex justify-center mb-6 text-accent">
+                                        <i data-lucide="star" class="fill-current"></i>
+                                        <i data-lucide="star" class="fill-current"></i>
+                                        <i data-lucide="star" class="fill-current"></i>
+                                        <i data-lucide="star" class="fill-current"></i>
+                                        <i data-lucide="star" class="fill-current"></i>
+                                    </div>
+                                    <p class="text-2xl font-medium italic mb-10 text-slate-300">
+                                        "O SmartPOS revolucionou a forma como atendemos nossos clientes. A integração
+                                        com o app mobile reduziu os erros de pedido em quase 90%."
+                                    </p>
+                                    <div class="flex items-center justify-center gap-4">
+                                        <img src="636927141_861616363563289_2179248883926792295_n.jpg"
+                                            class="w-14 h-14 rounded-full object-cover border-2 border-accent">
+                                        <div class="text-left">
+                                            <h5 class="font-bold text-lg text-white">Afonso Ferraz</h5>
+                                            <p class="text-slate-500 text-sm">Dono do Bella Italia</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Testimonial 2 -->
+                            <div class="min-w-full px-4">
+                                <div class="bg-white/5 p-12 rounded-3xl text-center border border-white/10">
+                                    <div class="flex justify-center mb-6 text-accent">
+                                        <i data-lucide="star" class="fill-current"></i>
+                                        <i data-lucide="star" class="fill-current"></i>
+                                        <i data-lucide="star" class="fill-current"></i>
+                                        <i data-lucide="star" class="fill-current"></i>
+                                        <i data-lucide="star" class="fill-current"></i>
+                                    </div>
+                                    <p class="text-2xl font-medium italic mb-10 text-slate-300">
+                                        "Sistema incrivelmente intuitivo. Treinamos nossa equipe em menos de um dia. Os
+                                        relatórios financeiros são os melhores que já vi."
+                                    </p>
+                                    <div class="flex items-center justify-center gap-4">
+                                        <img src="654217485_122125703313033211_2178805657437459915_n.jpg"
+                                            class="w-14 h-14 rounded-full object-cover border-2 border-accent">
+                                        <div class="text-left">
+                                            <h5 class="font-bold text-lg text-white">Josimar Tito</h5>
+                                            <p class="text-slate-500 text-sm">Gerente do Sushi Master</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="py-24 bg-surface">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <h2 class="text-4xl font-bold mb-12 text-center text-white">Perguntas Frequentes</h2>
+                <div class="space-y-4" id="faq-accordion">
+                    <div class="reveal bg-white/5 rounded-2xl border border-white/10 overflow-hidden">
+                        <button
+                            class="w-full px-8 py-6 text-left font-bold flex justify-between items-center group text-white outline-none">
+                            Como funciona a integração com delivery?
+                            <i data-lucide="chevron-down"
+                                class="w-5 h-5 transition-transform duration-300 text-accent"></i>
+                        </button>
+                        <div class="hidden px-8 pb-6 text-slate-400 leading-relaxed">
+                            Nossa plataforma se conecta diretamente com iFood, Uber Eats e Rappi, consolidando todos os
+                            pedidos em uma única tela de gestão, sem a necessidade de múltiplos tablets.
+                        </div>
+                    </div>
+                    <div class="reveal bg-white/5 rounded-2xl border border-white/10 overflow-hidden"
+                        style="transition-delay: 0.1s">
+                        <button
+                            class="w-full px-8 py-6 text-left font-bold flex justify-between items-center group text-white">
+                            Preciso de internet para operar?
+                            <i data-lucide="chevron-down" class="w-5 h-5 transition-transform text-accent"></i>
+                        </button>
+                        <div class="hidden px-8 pb-6 text-slate-400 leading-relaxed">
+                            O sistema possui modo offline para operações locais de caixa e impressão, sincronizando com
+                            a nuvem automaticamente assim que a conexão for restabelecida.
+                        </div>
+                    </div>
+                    <div class="reveal bg-white/5 rounded-2xl border border-white/10 overflow-hidden"
+                        style="transition-delay: 0.2s">
+                        <button
+                            class="w-full px-8 py-6 text-left font-bold flex justify-between items-center group text-white">
+                            O aplicativo mobile para clientes está incluso?
+                            <i data-lucide="chevron-down" class="w-5 h-5 transition-transform text-accent"></i>
+                        </button>
+                        <div class="hidden px-8 pb-6 text-slate-400 leading-relaxed">
+                            Sim, nos planos Profissional e Enterprise, desenvolvemos um aplicativo personalizado com a
+                            sua marca para que seus clientes possam fazer pedidos diretamente.
+                        </div>
+                    </div>
+                    <div class="reveal bg-white/5 rounded-2xl border border-white/10 overflow-hidden"
+                        style="transition-delay: 0.3s">
+                        <button
+                            class="w-full px-8 py-6 text-left font-bold flex justify-between items-center group text-white">
+                            Existe fidelidade nos planos?
+                            <i data-lucide="chevron-down" class="w-5 h-5 transition-transform text-accent"></i>
+                        </button>
+                        <div class="hidden px-8 pb-6 text-slate-400 leading-relaxed">
+                            Não, nossos planos são mensais e você pode cancelar a qualquer momento sem multas ou taxas
+                            escondidas.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 bg-accent relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div
+                    class="absolute top-0 left-0 w-64 h-64 bg-white rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl">
+                </div>
+                <div
+                    class="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full translate-x-1/2 translate-y-1/2 blur-3xl">
+                </div>
+            </div>
+            <div class="container mx-auto px-6 text-center relative z-10">
+                <h2 class="text-4xl md:text-5xl font-bold text-black mb-8">Pronto para digitalizar seu restaurante?</h2>
+                <p class="text-xl text-black/70 mb-12 max-w-2xl mx-auto">Junte-se a mais de 2.000 restaurantes que já
+                    otimizaram sua gestão com o SmartPOS.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button
+                        class="bg-black text-white px-10 py-4 rounded-full font-bold text-lg shadow-xl hover:bg-zinc-900 transition-all">Solicitar
+                        Demonstração Grátis</button>
+                    <button
+                        class="bg-white/20 text-black border border-black/10 backdrop-blur-md px-10 py-4 rounded-full font-bold text-lg shadow-xl hover:bg-white/30 transition-all">Ver
+                        Planos</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contacto" class="bg-primary text-white pt-20 pb-10">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+            <div class="col-span-1 md:col-span-1">
+                <div class="flex items-center gap-2 mb-8">
+                   <img class="w-44" src="MENUGO.png" alt="">
+                </div>
+                <p class="text-slate-400 leading-relaxed mb-8">
+                    A plataforma líder em gestão de restaurantes e sistemas de ponto de venda inteligentes.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#"
+                        class="w-10 h-10 bg-white/5 border border-white/10 rounded-full flex items-center justify-center hover:bg-accent hover:text-black transition-all"><i
+                            data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#"
+                        class="w-10 h-10 bg-white/5 border border-white/10 rounded-full flex items-center justify-center hover:bg-accent hover:text-black transition-all"><i
+                            data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    <a href="#"
+                        class="w-10 h-10 bg-white/5 border border-white/10 rounded-full flex items-center justify-center hover:bg-accent hover:text-black transition-all"><i
+                            data-lucide="twitter" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-bold mb-8 text-lg">Plataforma</h5>
+                <ul class="space-y-4 text-slate-400">
+                    <li><a href="#" class="hover:text-accent transition-colors">Recursos</a></li>
+                    <li><a href="#" class="hover:text-accent transition-colors">App Mobile</a></li>
+                    <li><a href="#" class="hover:text-accent transition-colors">Integrações</a></li>
+                    <li><a href="#" class="hover:text-accent transition-colors">Preços</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-8 text-lg">Empresa</h5>
+                <ul class="space-y-4 text-slate-400">
+                    <li><a href="#" class="hover:text-accent transition-colors">Sobre Nós</a></li>
+                    <li><a href="#" class="hover:text-accent transition-colors">Carreiras</a></li>
+                    <li><a href="#" class="hover:text-accent transition-colors">Blog</a></li>
+                    <li><a href="#" class="hover:text-accent transition-colors">Contato</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-8 text-lg">Novidades</h5>
+                <p class="text-slate-400 mb-6 text-sm">Assine nossa newsletter para receber dicas de gestão.</p>
+                <form class="flex gap-2">
+                    <input type="email" placeholder="Seu e-mail"
+                        class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm flex-1 focus:ring-2 focus:ring-accent outline-none text-white">
+                    <button class="bg-accent text-black p-3 rounded-xl hover:bg-yellow-400 transition-colors">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div
+            class="container mx-auto px-6 pt-10 border-t border-white/10 flex flex-col md:row justify-between items-center gap-4 text-slate-500 text-sm">
+            <p>&copy; 2024 SmartPOS. Todos os direitos reservados.</p>
+            <div class="flex gap-8">
+                <a href="#" class="hover:text-white">Termos de Uso</a>
+                <a href="#" class="hover:text-white">Privacidade</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="src/js/main.js"></script>
+    <script src="src/js/dashboard.js"></script>
+</body>
+
+</html>
